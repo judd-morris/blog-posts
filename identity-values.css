@@ -1,0 +1,147 @@
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap');
+
+:root {
+  --bg: #f7f4ef;
+  --surface: #ffffff;
+  --text-primary: #1c1a17;
+  --text-secondary: #5a5650;
+  --accent: #6b5c3e;
+  --accent-light: #c8b89a;
+  --border: #e2dbd0;
+  --highlight: #3d5a47;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 18px;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text-primary);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  line-height: 1.8;
+  min-height: 100vh;
+  padding: 4rem 1.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+body::before {
+  content: 'Identity & Values';
+  position: fixed;
+  top: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Lora', serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--accent-light);
+  white-space: nowrap;
+}
+
+body > p {
+  display: block;
+  background: var(--surface);
+  border-left: 3px solid var(--accent-light);
+  border-radius: 0 6px 6px 0;
+  padding: 1.4rem 1.8rem;
+  margin-bottom: 1.25rem;
+  max-width: 680px;
+  width: 100%;
+  position: relative;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+body > p:hover {
+  border-left-color: var(--accent);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+body > p:first-of-type {
+  border-left-color: var(--highlight);
+  border-left-width: 4px;
+  font-family: 'Lora', serif;
+  font-size: 1.05rem;
+  color: var(--text-primary);
+}
+
+body > p:first-of-type::before {
+  content: 'Achievement';
+  display: block;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--highlight);
+  margin-bottom: 0.5rem;
+}
+
+body > p:nth-of-type(3) {
+  background: linear-gradient(135deg, #f0ebe3 0%, #ffffff 100%);
+  border-left-color: var(--accent);
+  font-style: italic;
+  font-family: 'Lora', serif;
+}
+
+body > p:nth-of-type(3)::before {
+  content: 'Personality profile';
+  display: block;
+  font-family: 'DM Sans', sans-serif;
+  font-style: normal;
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+
+body > p:last-of-type {
+  margin-bottom: 0;
+}
+
+@media (max-width: 600px) {
+  html {
+    font-size: 16px;
+  }
+
+  body {
+    padding: 5rem 1rem 2rem;
+  }
+
+  body > p {
+    padding: 1.1rem 1.25rem;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1a1814;
+    --surface: #242017;
+    --text-primary: #ede8df;
+    --text-secondary: #9e9790;
+    --accent: #c8a96e;
+    --accent-light: #7a6a50;
+    --border: #3a342a;
+    --highlight: #6a9e7f;
+  }
+
+  body > p:nth-of-type(3) {
+    background: linear-gradient(135deg, #2a241a 0%, #242017 100%);
+  }
+}
